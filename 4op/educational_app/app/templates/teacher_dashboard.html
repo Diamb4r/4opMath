@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Espace professeur{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Espace professeur</h1>
+    <p>Gere les cours, importe les contenus de mathematiques et suis les activites des eleves.</p>
+    <div class="button-row">
+        <a class="button" href="{{ url_for('dashboard.create_course') }}">Creer un cours</a>
+        <form method="POST" action="{{ url_for('dashboard.import_math_courses') }}">
+            {{ delete_form.hidden_tag() }}
+            <button type="submit">Importer les contenus maths</button>
+        </form>
+    </div>
+</section>
+
+<section class="grid content-section">
+    <article class="card"><h2>{{ stats.courses }}</h2><p>Cours</p></article>
+    <article class="card"><h2>{{ stats.lessons }}</h2><p>Lecons</p></article>
+    <article class="card"><h2>{{ stats.students }}</h2><p>Eleves</p></article>
+    <article class="card"><h2>{{ stats.attempts }}</h2><p>Quiz termines</p></article>
+</section>
+
+<section class="panel content-section">
+    <h2>Quiz des contenus maths</h2>
+    <ul class="list">
+        {% for item in quiz_edit_links %}
+            <li>
+                <a href="{{ url_for('dashboard.edit_math_quiz', module=item.module, chapitre=item.chapitre) }}">
+                    {{ item.module_title }} / {{ item.chapitre_title }}
+                </a>
+            </li>
+        {% else %}
+            <li class="card">Aucun chapitre de mathematiques disponible.</li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="panel content-section">
+    <h2>Derniers resultats</h2>
+    <ul class="list">
+        {% for attempt in recent_attempts %}
+            <li class="card">
+                {{ attempt.module.replace('_', ' ').capitalize() }} /
+                {{ attempt.chapitre.replace('_', ' ').capitalize() }} :
+                <strong>{{ attempt.score }}/{{ attempt.total }}</strong>
+            </li>
+        {% else %}
+            <li class="card">Aucun resultat pour le moment.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

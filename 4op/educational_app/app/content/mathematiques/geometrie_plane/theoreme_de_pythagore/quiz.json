@@ -1,0 +1,17 @@
+[
+  {
+    "question": "Dans un triangle rectangle, si les côtés mesurent 3 cm et 4 cm, l’hypoténuse mesure :",
+    "choix": ["5 cm", "6 cm", "7 cm"],
+    "reponse": "5 cm"
+  },
+  {
+    "question": "Vrai ou faux : Le théorème de Pythagore s’applique à tous les triangles.",
+    "choix": ["Vrai", "Faux"],
+    "reponse": "Faux"
+  },
+  {
+    "question": "Complète : hypoténuse² = ...",
+    "choix": ["côté1² + côté2²", "côté1 + côté2", "côté1 × côté2"],
+    "reponse": "côté1² + côté2²"
+  }
+] 

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Mini-jeux{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Mini-jeux mathematiques</h1>
+    <p>Un entrainement rapide inspire des anciens jeux desktop du projet.</p>
+</section>
+
+<section class="grid content-section">
+    <article class="card">
+        <h2>Calcul rapide</h2>
+        <p id="game-question">Clique sur commencer.</p>
+        <form class="form" id="quick-game-form">
+            <div class="field">
+                <label for="game-answer">Reponse</label>
+                <input id="game-answer" type="number" autocomplete="off">
+            </div>
+            <div class="button-row">
+                <button type="button" id="game-start">Commencer</button>
+                <button type="submit">Valider</button>
+            </div>
+        </form>
+        <p id="game-feedback"></p>
+    </article>
+    <article class="card">
+        <h2>Score</h2>
+        <p>Bonnes reponses : <strong id="game-score">0</strong></p>
+        <p>Questions : <strong id="game-total">0</strong></p>
+        <p>Serie : <strong id="game-streak">0</strong></p>
+    </article>
+</section>
+
+<script>
+let currentAnswer = 0;
+let score = 0;
+let total = 0;
+let streak = 0;
+
+function nextQuestion() {
+    const a = Math.floor(Math.random() * 12) + 1;
+    const b = Math.floor(Math.random() * 12) + 1;
+    const ops = ['+', '-', '*'];
+    const op = ops[Math.floor(Math.random() * ops.length)];
+    currentAnswer = op === '+' ? a + b : op === '-' ? a - b : a * b;
+    document.getElementById('game-question').textContent = `${a} ${op} ${b} = ?`;
+    document.getElementById('game-answer').value = '';
+    document.getElementById('game-answer').focus();
+}
+
+function renderStats() {
+    document.getElementById('game-score').textContent = score;
+    document.getElementById('game-total').textContent = total;
+    document.getElementById('game-streak').textContent = streak;
+}
+
+document.getElementById('game-start').addEventListener('click', nextQuestion);
+document.getElementById('quick-game-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const answer = Number(document.getElementById('game-answer').value);
+    total += 1;
+    if (answer === currentAnswer) {
+        score += 1;
+        streak += 1;
+        document.getElementById('game-feedback').textContent = 'Bonne reponse !';
+    } else {
+        streak = 0;
+        document.getElementById('game-feedback').textContent = `La bonne reponse etait ${currentAnswer}.`;
+    }
+    renderStats();
+    nextQuestion();
+});
+</script>
+{% endblock %}

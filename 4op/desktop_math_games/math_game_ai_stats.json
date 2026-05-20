@@ -1,0 +1,51 @@
+{
+  "total_correct": 1,
+  "best_streak": 1,
+  "achievements": [
+    "first_correct"
+  ],
+  "operation_stats": {
+    "+": {
+      "correct": 1,
+      "total": 1,
+      "time": [
+        12.133641958236694
+      ]
+    },
+    "-": {
+      "correct": 0,
+      "total": 0,
+      "time": []
+    },
+    "×": {
+      "correct": 0,
+      "total": 0,
+      "time": []
+    },
+    "÷": {
+      "correct": 0,
+      "total": 0,
+      "time": []
+    }
+  },
+  "ai_data": {
+    "performance_history": {
+      "+": [
+        {
+          "correct": true,
+          "time": 12.133641958236694,
+          "difficulty": 0.5,
+          "timestamp": 1753274826.2483866
+        }
+      ],
+      "-": [],
+      "×": [],
+      "÷": []
+    },
+    "learning_velocity": {},
+    "difficulty_adjustment": {
+      "+": 0.1
+    },
+    "learning_patterns": {}
+  }
+}

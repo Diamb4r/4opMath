@@ -1,0 +1,12 @@
+[
+  {
+    "titre": "Calcul de l’hypoténuse",
+    "enonce": "Dans un triangle rectangle, les deux petits côtés mesurent 6 cm et 8 cm. Calcule l’hypoténuse.",
+    "solution": "Hypoténuse² = 6² + 8² = 36 + 64 = 100, donc hypoténuse = 10 cm"
+  },
+  {
+    "titre": "Calcul d’un côté",
+    "enonce": "Dans un triangle rectangle, l’hypoténuse mesure 13 cm et un côté mesure 5 cm. Calcule l’autre côté.",
+    "solution": "Autre côté² = 13² - 5² = 169 - 25 = 144, donc autre côté = 12 cm"
+  }
+] 

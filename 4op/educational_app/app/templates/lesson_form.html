@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Modifier' if lesson else 'Creer' }} une lecon{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>{{ 'Modifier' if lesson else 'Creer' }} une lecon</h1>
+    <p>Cours : {{ course.title }}</p>
+    <form class="form" method="POST">
+        {{ form.hidden_tag() }}
+        <div class="field">{{ form.title.label }} {{ form.title() }}</div>
+        <div class="field">{{ form.content.label }} {{ form.content() }}</div>
+        <div class="button-row">
+            {{ form.submit() }}
+            <a class="button secondary" href="{{ url_for('dashboard.course_detail', course_id=course.id) }}">Annuler</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

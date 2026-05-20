@@ -1,0 +1,17 @@
+[
+  {
+    "question": "La somme des angles d’un triangle est :",
+    "choix": ["90°", "180°", "360°"],
+    "reponse": "180°"
+  },
+  {
+    "question": "Vrai ou faux : Un triangle équilatéral a trois angles de 60°.",
+    "choix": ["Vrai", "Faux"],
+    "reponse": "Vrai"
+  },
+  {
+    "question": "Dans un triangle, si deux angles mesurent 80° et 50°, le troisième angle mesure :",
+    "choix": ["50°", "60°", "70°"],
+    "reponse": "50°"
+  }
+] 

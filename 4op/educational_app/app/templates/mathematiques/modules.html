@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Mathematiques{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Mathematiques</h1>
+    <p>Choisis un module pour acceder aux chapitres, cours, exemples et quiz.</p>
+    <div class="grid content-section">
+        {% for module in modules %}
+            <article class="card">
+                <h2>{{ module.titre }}</h2>
+                <p>{{ module.chapters }} chapitre{{ 's' if module.chapters > 1 else '' }}</p>
+                {% if module.progress is not none %}
+                    <p>Progression quiz : <strong>{{ module.progress }}%</strong></p>
+                {% else %}
+                    <p>Aucun quiz termine.</p>
+                {% endif %}
+                <div class="button-row">
+                    <a class="button" href="{{ url_for('pedago.chapitres', module=module.id) }}">Ouvrir</a>
+                </div>
+            </article>
+        {% else %}
+            <article class="card">Aucun module disponible.</article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

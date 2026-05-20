@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Quelle est la somme de 1/3 et 1/6 ?",
+    "choix": ["1/2", "2/9", "1/9"],
+    "reponse": "1/2"
+  },
+  {
+    "question": "Vrai ou faux : Pour additionner deux fractions, il faut un dénominateur commun.",
+    "choix": ["Vrai", "Faux"],
+    "reponse": "Vrai"
+  },
+  {
+    "question": "Calcule : 3/4 × 2/5",
+    "choix": ["6/9", "6/20", "3/10"],
+    "reponse": "6/20"
+  },
+  {
+    "question": "Complète : 2/3 ÷ 4/5 = ...",
+    "choix": ["10/12", "5/6", "8/15"],
+    "reponse": "5/6"
+  }
+] 

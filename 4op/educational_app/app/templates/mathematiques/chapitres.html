@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Chapitres{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>{{ module.replace('_', ' ').capitalize() }}</h1>
+    <p>Choisis un chapitre pour commencer.</p>
+    <div class="grid content-section">
+        {% for chapitre in chapitres %}
+            <article class="card">
+                <h2>{{ chapitre.titre }}</h2>
+                <p>{{ 'Quiz disponible' if chapitre.has_quiz else 'Cours sans quiz' }}</p>
+                <div class="button-row">
+                    <a class="button" href="{{ url_for('pedago.chapitre', module=module, chapitre=chapitre.id) }}">Commencer</a>
+                </div>
+            </article>
+        {% else %}
+            <article class="card">Aucun chapitre disponible.</article>
+        {% endfor %}
+    </div>
+    <div class="button-row">
+        <a class="button secondary" href="{{ url_for('pedago.modules') }}">Retour aux modules</a>
+    </div>
+</section>
+{% endblock %}

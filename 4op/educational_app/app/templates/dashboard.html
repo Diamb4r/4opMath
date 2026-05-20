@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<section class="grid">
+    <article class="panel" style="grid-column: span 2;">
+        <h1>Bonjour {{ current_user.username }}</h1>
+        <p>Bienvenue dans ton espace de travail. Choisis un module de mathematiques, consulte les cours disponibles ou prepare de nouvelles lecons.</p>
+        <p><strong>Role :</strong> {{ current_user.role }}</p>
+    </article>
+
+    <article class="panel">
+        <h2>Etat du contenu</h2>
+        <p><strong>{{ stats.courses }}</strong> cours</p>
+        <p><strong>{{ stats.lessons }}</strong> lecons</p>
+        <p><strong>{{ stats.quiz_attempts }}</strong> quiz termines</p>
+    </article>
+</section>
+
+<section class="grid content-section">
+    <article class="card">
+        <h2>Mathematiques</h2>
+        <p>Accede aux modules, chapitres, cours, formules, exemples et quiz deja disponibles.</p>
+        <div class="button-row">
+            <a class="button" href="{{ url_for('pedago.modules') }}">Ouvrir</a>
+            {% if last_attempt %}
+                <a class="button secondary" href="{{ url_for('pedago.chapitre', module=last_attempt.module, chapitre=last_attempt.chapitre) }}">Reprendre</a>
+            {% endif %}
+        </div>
+    </article>
+
+    <article class="card">
+        <h2>Cours</h2>
+        <p>Consulte la liste des cours crees dans la base de donnees et leurs lecons associees.</p>
+        <div class="button-row">
+            <a class="button green" href="{{ url_for('dashboard.course_list') }}">Voir les cours</a>
+            {% if current_user.is_teacher() or current_user.is_admin() %}
+                <a class="button secondary" href="{{ url_for('dashboard.create_course') }}">Nouveau</a>
+            {% endif %}
+        </div>
+    </article>
+
+    <article class="card">
+        <h2>Session</h2>
+        <p>Compte connecte : {{ current_user.email }}.</p>
+        <div class="button-row">
+            <a class="button secondary" href="{{ url_for('dashboard.profile') }}">Profil</a>
+            <a class="button secondary" href="{{ url_for('dashboard.progress') }}">Progression</a>
+            <a class="button secondary" href="{{ url_for('auth.change_password') }}">Changer le mot de passe</a>
+            <a class="button warn" href="{{ url_for('auth.logout') }}">Deconnexion</a>
+        </div>
+    </article>
+</section>
+
+<section class="panel content-section">
+    <h2>Mes derniers quiz</h2>
+    <ul class="list">
+        {% for attempt in recent_attempts %}
+            <li class="card">
+                {{ attempt.module.replace('_', ' ').capitalize() }} /
+                {{ attempt.chapitre.replace('_', ' ').capitalize() }} :
+                <strong>{{ attempt.score }}/{{ attempt.total }}</strong>
+            </li>
+        {% else %}
+            <li class="card">Aucun quiz termine pour le moment.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

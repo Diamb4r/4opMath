@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Acces refuse{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Acces refuse</h1>
+    <p>Cette page est reservee a un autre role.</p>
+    <div class="button-row">
+        <a class="button secondary" href="{{ url_for('dashboard') if current_user.is_authenticated else url_for('home') }}">Retour</a>
+    </div>
+</section>
+{% endblock %}

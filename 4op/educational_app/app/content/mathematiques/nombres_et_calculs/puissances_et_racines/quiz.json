@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Combien vaut 2^5 ?",
+    "choix": ["10", "25", "32"],
+    "reponse": "32"
+  },
+  {
+    "question": "Vrai ou faux : √16 = 4",
+    "choix": ["Vrai", "Faux"],
+    "reponse": "Vrai"
+  },
+  {
+    "question": "Quelle est la propriété de a^m × a^n ?",
+    "choix": ["a^{m-n}", "a^{m+n}", "a^{m×n}"],
+    "reponse": "a^{m+n}"
+  },
+  {
+    "question": "Complète : √(36) = ...",
+    "choix": ["6", "-6", "12"],
+    "reponse": "6"
+  }
+] 

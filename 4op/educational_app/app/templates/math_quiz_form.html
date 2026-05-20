@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Modifier un quiz{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Modifier le quiz</h1>
+    <p>{{ module.replace('_', ' ').capitalize() }} / {{ chapitre.replace('_', ' ').capitalize() }}</p>
+    <form class="form" method="POST" id="quiz-editor-form">
+        {{ form.hidden_tag() }}
+        <input type="hidden" name="quiz_payload" id="quiz_payload" value="">
+        <div id="questions-root"></div>
+        <div class="button-row">
+            <button type="button" id="add-question" class="secondary">Ajouter une question</button>
+            <button type="submit">Enregistrer le quiz</button>
+            <a class="button secondary" href="{{ url_for('dashboard.teacher_home') }}">Annuler</a>
+        </div>
+    </form>
+</section>
+
+<script>
+const initialQuestions = {{ quiz|tojson }};
+const root = document.getElementById('questions-root');
+
+function questionTemplate(question = {}, index = 0) {
+    const choices = Array.isArray(question.choix) ? question.choix.join('; ') : '';
+    return `
+        <div class="card content-section quiz-editor-card">
+            <div class="progress-line">
+                <h2>Question ${index + 1}</h2>
+                <button type="button" class="warn remove-question">Supprimer</button>
+            </div>
+            <div class="field">
+                <label>Question</label>
+                <input class="quiz-question" value="${escapeHtml(question.question || '')}">
+            </div>
+            <div class="field">
+                <label>Choix, separes par des points-virgules</label>
+                <input class="quiz-choices" value="${escapeHtml(choices)}" placeholder="Choix A; Choix B; Choix C">
+            </div>
+            <div class="field">
+                <label>Bonne reponse</label>
+                <input class="quiz-answer" value="${escapeHtml(question.reponse || '')}">
+            </div>
+        </div>
+    `;
+}
+
+function escapeHtml(value) {
+    return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('"', '&quot;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
+}
+
+function renumber() {
+    [...root.querySelectorAll('.quiz-editor-card h2')].forEach((title, index) => {
+        title.textContent = `Question ${index + 1}`;
+    });
+}
+
+function addQuestion(question = {}) {
+    root.insertAdjacentHTML('beforeend', questionTemplate(question, root.children.length));
+    root.lastElementChild.querySelector('.remove-question').addEventListener('click', event => {
+        event.currentTarget.closest('.quiz-editor-card').remove();
+        renumber();
+    });
+}
+
+for (const question of initialQuestions.length ? initialQuestions : [{ question: '', choix: [], reponse: '' }]) {
+    addQuestion(question);
+}
+
+document.getElementById('add-question').addEventListener('click', () => addQuestion());
+
+document.getElementById('quiz-editor-form').addEventListener('submit', event => {
+    const questions = [...root.querySelectorAll('.quiz-editor-card')].map(card => {
+        const question = card.querySelector('.quiz-question').value.trim();
+        const choix = card.querySelector('.quiz-choices').value.split(';').map(item => item.trim()).filter(Boolean);
+        const reponse = card.querySelector('.quiz-answer').value.trim();
+        return { question, choix, reponse };
+    }).filter(item => item.question || item.choix.length || item.reponse);
+    document.getElementById('quiz_payload').value = JSON.stringify(questions);
+});
+</script>
+{% endblock %}

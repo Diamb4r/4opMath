@@ -1,0 +1,6 @@
+Règles de calcul avec les fractions :
+
+- \frac{a}{b} + \frac{c}{b} = \frac{a + c}{b}
+- \frac{a}{b} × \frac{c}{d} = \frac{a × c}{b × d}
+- \frac{a}{b} ÷ \frac{c}{d} = \frac{a}{b} × \frac{d}{c}
+- Deux fractions sont équivalentes si leur produit en croix est égal : a × d = b × c 

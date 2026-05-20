@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Modifier' if course else 'Creer' }} un cours{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>{{ 'Modifier' if course else 'Creer' }} un cours</h1>
+    <form class="form" method="POST">
+        {{ form.hidden_tag() }}
+        <div class="field">{{ form.title.label }} {{ form.title() }}</div>
+        <div class="field">{{ form.description.label }} {{ form.description() }}</div>
+        <div class="button-row">
+            {{ form.submit() }}
+            <a class="button secondary" href="{{ url_for('dashboard.course_list') }}">Annuler</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

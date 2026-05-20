@@ -1,0 +1,3 @@
+Somme des angles d’un triangle : 180°
+Triangle équilatéral : 3 côtés égaux, 3 angles de 60°
+Triangle isocèle : 2 côtés égaux, 2 angles égaux 

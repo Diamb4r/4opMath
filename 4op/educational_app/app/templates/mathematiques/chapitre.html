@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{{ chapitre.replace('_', ' ').capitalize() }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>{{ chapitre.replace('_', ' ').capitalize() }}</h1>
+    <div class="button-row">
+        <a class="button secondary" href="{{ url_for('pedago.chapitres', module=module) }}">Retour aux chapitres</a>
+    </div>
+
+    <div class="content-section">
+        <h2>Cours</h2>
+        <div>{{ cours_md|safe }}</div>
+    </div>
+
+    {% if exemples %}
+        <div class="content-section">
+            <h2>Exemples</h2>
+            {% for ex in exemples %}
+                <div class="highlight content-section">
+                    <strong>{{ ex.titre }}</strong><br>
+                    <em>{{ ex.enonce }}</em><br>
+                    <span>{{ ex.solution }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if formules %}
+        <div class="highlight formula content-section">
+            <h2>Formules a retenir</h2>
+            <pre>{{ formules }}</pre>
+        </div>
+    {% endif %}
+
+    {% if quiz %}
+        <div class="content-section">
+            <h2>Quiz</h2>
+            <form id="quiz-form">
+                {% for q in quiz %}
+                    {% set question_index = loop.index0 %}
+                    <div class="highlight content-section">
+                        <strong>{{ q.question }}</strong>
+                        {% for c in q.choix %}
+                            <label><input type="radio" name="q{{ question_index }}" value="{{ c }}" required> {{ c }}</label>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                <div class="button-row">
+                    <button type="submit">Valider</button>
+                </div>
+            </form>
+            <div id="quiz-result"></div>
+        </div>
+        <script>
+        document.getElementById('quiz-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const data = {};
+            {% for q in quiz %}
+            data['q{{ loop.index0 }}'] = form['q{{ loop.index0 }}'].value;
+            {% endfor %}
+            const res = await fetch("{{ url_for('pedago.quiz_correction', module=module, chapitre=chapitre) }}", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            let html = `<div class="highlight content-section">Score : <strong>${result.score}/${result.total}</strong> <span>${result.feedback}</span></div>`;
+            for (const corr of result.correction) {
+                html += `<div class="highlight content-section"><strong>${corr.question}</strong><br>`;
+                html += `Ta reponse : `;
+                html += corr.is_good ? `<span class="good">${corr.user_answer}</span>` : `<span class="bad">${corr.user_answer || 'Aucune'}</span>`;
+                html += `<br>Bonne reponse : <strong>${corr.good_answer}</strong></div>`;
+            }
+            document.getElementById('quiz-result').innerHTML = html;
+            form.style.display = 'none';
+        };
+        </script>
+    {% endif %}
+</section>
+{% endblock %}

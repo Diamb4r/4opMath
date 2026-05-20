@@ -1,0 +1,12 @@
+[
+  {
+    "titre": "Développement d’un carré",
+    "enonce": "Développer l’expression (x - 4)^2.",
+    "solution": "(x - 4)^2 = x^2 - 2×x×4 + 4^2 = x^2 - 8x + 16"
+  },
+  {
+    "titre": "Produit d’une somme et d’une différence",
+    "enonce": "Calculer (5 + y)(5 - y).",
+    "solution": "(5 + y)(5 - y) = 5^2 - y^2 = 25 - y^2"
+  }
+] 

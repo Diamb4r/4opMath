@@ -1,0 +1,17 @@
+[
+  {
+    "titre": "Calcul de puissance",
+    "enonce": "Calcule : 3^3",
+    "solution": "3^3 = 3 × 3 × 3 = 27"
+  },
+  {
+    "titre": "Produit de puissances",
+    "enonce": "Calcule : 2^4 × 2^3",
+    "solution": "2^4 × 2^3 = 2^{4+3} = 2^7 = 128"
+  },
+  {
+    "titre": "Racine carrée",
+    "enonce": "Calcule : √49",
+    "solution": "√49 = 7 car 7^2 = 49"
+  }
+] 

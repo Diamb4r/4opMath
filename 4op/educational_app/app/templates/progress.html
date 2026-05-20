@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Progression{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Progression</h1>
+    <p>Suivi des meilleurs scores par chapitre et historique des derniers quiz.</p>
+</section>
+
+{% for module, chapters in modules.items() %}
+    <section class="panel content-section">
+        <h2>{{ module.replace('_', ' ').capitalize() }}</h2>
+        <ul class="list">
+            {% for chapter in chapters %}
+                <li class="card">
+                    <div class="progress-line">
+                        <strong>{{ chapter.chapitre.replace('_', ' ').capitalize() }}</strong>
+                        <span>{{ chapter.percent }}%</span>
+                    </div>
+                    <p>Meilleur score : {{ chapter.score }}/{{ chapter.total }}</p>
+                    {% if chapter.completed %}
+                        <span class="badge">Termine</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% else %}
+    <section class="panel content-section">
+        <p>Aucun quiz termine pour le moment.</p>
+    </section>
+{% endfor %}
+
+<section class="panel content-section">
+    <h2>Historique recent</h2>
+    <ul class="list">
+        {% for attempt in recent_attempts %}
+            <li class="card">
+                {{ attempt.module.replace('_', ' ').capitalize() }} /
+                {{ attempt.chapitre.replace('_', ' ').capitalize() }} :
+                <strong>{{ attempt.score }}/{{ attempt.total }}</strong>
+            </li>
+        {% else %}
+            <li class="card">Aucun historique disponible.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

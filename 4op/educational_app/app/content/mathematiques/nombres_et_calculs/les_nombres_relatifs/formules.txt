@@ -1,0 +1,9 @@
+Règles de calcul avec les relatifs :
+
+- (+a) + (+b) = +(a + b)
+- (-a) + (-b) = -(a + b)
+- (+a) + (-b) = +(a - b) si a > b, = -(b - a) si b > a
+- (-a) × (-b) = +(a × b)
+- (+a) × (-b) = -(a × b)
+- Le produit ou quotient de deux nombres de même signe est positif.
+- Le produit ou quotient de deux nombres de signes différents est négatif. 

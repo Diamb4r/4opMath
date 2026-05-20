@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>{% block title %}Educational App{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav">
+            <a class="brand" href="{{ url_for('home') }}">Educational App</a>
+            <div class="nav-links">
+                <a class="{{ 'active' if request.endpoint == 'home' else '' }}" href="{{ url_for('home') }}">Accueil</a>
+                {% if current_user.is_authenticated %}
+                    <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">Tableau de bord</a>
+                    <a class="{{ 'active' if request.endpoint and request.endpoint.startswith('pedago.') else '' }}" href="{{ url_for('pedago.modules') }}">Mathematiques</a>
+                    <a class="{{ 'active' if request.endpoint == 'pedago.games' else '' }}" href="{{ url_for('pedago.games') }}">Mini-jeux</a>
+                    <a class="{{ 'active' if request.endpoint and request.endpoint.startswith('dashboard.') else '' }}" href="{{ url_for('dashboard.course_list') }}">Cours</a>
+                    <a class="{{ 'active' if request.endpoint == 'dashboard.progress' else '' }}" href="{{ url_for('dashboard.progress') }}">Progression</a>
+                    {% if current_user.is_teacher() or current_user.is_admin() %}
+                        <a class="{{ 'active' if request.endpoint == 'dashboard.teacher_home' else '' }}" href="{{ url_for('dashboard.teacher_home') }}">Professeur</a>
+                    {% endif %}
+                    {% if current_user.is_admin() %}
+                        <a class="{{ 'active' if request.endpoint and request.endpoint.startswith('dashboard.admin_') else '' }}" href="{{ url_for('dashboard.admin_users') }}">Admin</a>
+                    {% endif %}
+                    <a class="{{ 'active' if request.endpoint == 'dashboard.profile' else '' }}" href="{{ url_for('dashboard.profile') }}">Profil</a>
+                    <a class="{{ 'active' if request.endpoint == 'auth.change_password' else '' }}" href="{{ url_for('auth.change_password') }}">Mot de passe</a>
+                    <span class="user-chip">{{ current_user.username }} - {{ current_user.role }}</span>
+                    <a href="{{ url_for('auth.logout') }}">Deconnexion</a>
+                {% else %}
+                    <a class="{{ 'active' if request.endpoint == 'auth.login' else '' }}" href="{{ url_for('auth.login') }}">Connexion</a>
+                    <a class="{{ 'active' if request.endpoint == 'auth.register' else '' }}" href="{{ url_for('auth.register') }}">Inscription</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash-list">
+                    {% for category, message in messages %}
+                        <li class="flash {{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

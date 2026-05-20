@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Resultat du quiz{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Resultat du quiz</h1>
+    <div class="highlight">
+        Score : <strong>{{ score }}/{{ total }}</strong>
+        {% if score == total %}
+            <span class="good">Bravo !</span>
+        {% elif score >= total // 2 %}
+            <span class="good">Bon travail !</span>
+        {% else %}
+            <span class="bad">Continue a t'entrainer !</span>
+        {% endif %}
+    </div>
+    {% for q in quiz %}
+        {% set user_answer = user_answers[loop.index0] %}
+        <div class="highlight content-section">
+            <strong>{{ q.question }}</strong><br>
+            <span>Ta reponse :
+                {% if user_answer == q.reponse %}
+                    <span class="good">{{ user_answer }}</span>
+                {% else %}
+                    <span class="bad">{{ user_answer or 'Aucune' }}</span>
+                {% endif %}
+            </span><br>
+            <span>Bonne reponse : <strong>{{ q.reponse }}</strong></span>
+        </div>
+    {% endfor %}
+    <div class="button-row">
+        <a class="button secondary" href="{{ url_for('pedago.chapitre', module=module, chapitre=chapitre) }}">Revenir au chapitre</a>
+    </div>
+</section>
+{% endblock %}

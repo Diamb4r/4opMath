@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description or "Aucune description." }}</p>
+    <div class="button-row">
+        <a class="button secondary" href="{{ url_for('dashboard.course_list') }}">Retour aux cours</a>
+        {% if current_user.is_teacher() or current_user.is_admin() %}
+            <a class="button" href="{{ url_for('dashboard.create_lesson', course_id=course.id) }}">Ajouter une lecon</a>
+            <a class="button secondary" href="{{ url_for('dashboard.edit_course', course_id=course.id) }}">Modifier</a>
+            <form method="POST" action="{{ url_for('dashboard.delete_course', course_id=course.id) }}">
+                {{ delete_form.hidden_tag() }}
+                <button class="warn" type="submit">Supprimer le cours</button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+
+<section class="panel content-section">
+    <h2>Lecons</h2>
+    <ul class="list">
+        {% for lesson in lessons %}
+            <li><a href="{{ url_for('dashboard.lesson_detail', lesson_id=lesson.id) }}">{{ lesson.title }}</a></li>
+        {% else %}
+            <li class="card">Aucune lecon pour ce cours.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

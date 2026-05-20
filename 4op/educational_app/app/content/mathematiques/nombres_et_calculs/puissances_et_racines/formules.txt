@@ -1,0 +1,7 @@
+Règles de calcul avec les puissances et racines :
+
+- a^m × a^n = a^{m+n}
+- (a^m)^n = a^{m×n}
+- a^0 = 1 (si a ≠ 0)
+- √a × √b = √(a×b)
+- √(a^2) = |a| 

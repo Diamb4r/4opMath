@@ -1,0 +1,25 @@
+[
+  {
+    "question": "Quelle est la forme développée de (a + b)^2 ?",
+    "choix": [
+      "a^2 + b^2",
+      "a^2 + 2ab + b^2",
+      "a^2 - 2ab + b^2"
+    ],
+    "reponse": "a^2 + 2ab + b^2"
+  },
+  {
+    "question": "Vrai ou faux : (a - b)^2 = a^2 + 2ab + b^2",
+    "choix": ["Vrai", "Faux"],
+    "reponse": "Faux"
+  },
+  {
+    "question": "Développer (x + 2)^2.",
+    "choix": [
+      "x^2 + 4x + 4",
+      "x^2 + 2x + 4",
+      "x^2 + 2x + 2"
+    ],
+    "reponse": "x^2 + 4x + 4"
+  }
+] 

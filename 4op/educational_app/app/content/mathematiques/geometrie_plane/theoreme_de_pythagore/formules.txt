@@ -1,0 +1,2 @@
+Dans un triangle rectangle :
+hypoténuse² = côté1² + côté2² 

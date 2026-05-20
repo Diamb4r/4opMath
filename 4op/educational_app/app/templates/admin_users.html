@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Administration utilisateurs{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Utilisateurs</h1>
+    <p>Gere les comptes, les roles et cree des comptes professeur ou admin.</p>
+</section>
+
+<section class="panel content-section">
+    <h2>Creer un compte</h2>
+    <form class="form" method="POST" action="{{ url_for('dashboard.admin_create_user') }}">
+        {{ teacher_form.hidden_tag() }}
+        <div class="field">{{ teacher_form.username.label }} {{ teacher_form.username() }}</div>
+        <div class="field">{{ teacher_form.email.label }} {{ teacher_form.email() }}</div>
+        <div class="field">{{ teacher_form.password.label }} {{ teacher_form.password(value='Temp1234!') }}</div>
+        <div class="field">{{ teacher_form.role.label }} {{ teacher_form.role() }}</div>
+        <div class="button-row">{{ teacher_form.submit() }}</div>
+    </form>
+</section>
+
+<section class="panel content-section">
+    <h2>Comptes existants</h2>
+    <ul class="list">
+        {% for user in users %}
+            <li class="card">
+                <strong>{{ user.username }}</strong>
+                <p>{{ user.email }} - {{ user.role }}</p>
+                <div class="button-row">
+                    <form method="POST" action="{{ url_for('dashboard.admin_update_user_role', user_id=user.id) }}">
+                        {{ role_form.hidden_tag() }}
+                        <select name="role">
+                            {% for value, label in role_form.role.choices %}
+                                <option value="{{ value }}" {% if value == user.role %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit">Changer le role</button>
+                    </form>
+                    {% if user.id != current_user.id %}
+                        <form method="POST" action="{{ url_for('dashboard.admin_delete_user', user_id=user.id) }}">
+                            {{ delete_form.hidden_tag() }}
+                            <button class="warn" type="submit">Supprimer</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

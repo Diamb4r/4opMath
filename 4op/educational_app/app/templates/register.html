@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Inscription</h1>
+    <form class="form" method="POST">
+        {{ form.hidden_tag() }}
+        <div class="field">{{ form.username.label }} {{ form.username() }}</div>
+        <div class="field">{{ form.email.label }} {{ form.email() }}</div>
+        <div class="field">{{ form.password.label }} {{ form.password() }}</div>
+        <div class="field">{{ form.confirm_password.label }} {{ form.confirm_password() }}</div>
+        <div class="field">{{ form.role.label }} {{ form.role() }}</div>
+        <div class="button-row">
+            {{ form.submit() }}
+            <a class="button secondary" href="{{ url_for('auth.login') }}">J'ai deja un compte</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

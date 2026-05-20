@@ -1,0 +1,17 @@
+[
+  {
+    "titre": "Addition de fractions",
+    "enonce": "Calcule : 1/4 + 1/2",
+    "solution": "1/4 + 1/2 = 1/4 + 2/4 = 3/4\nOn met au même dénominateur, puis on additionne."
+  },
+  {
+    "titre": "Produit de fractions",
+    "enonce": "Calcule : 2/5 × 3/7",
+    "solution": "2/5 × 3/7 = 6/35\nOn multiplie les numérateurs et les dénominateurs."
+  },
+  {
+    "titre": "Division de fractions",
+    "enonce": "Calcule : 3/4 ÷ 2/5",
+    "solution": "3/4 ÷ 2/5 = 3/4 × 5/2 = 15/8\nOn multiplie par l'inverse de la deuxième fraction."
+  }
+] 

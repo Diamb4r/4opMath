@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Le résultat de (-3) + (+7) est :",
+    "choix": ["+10", "+4", "-4"],
+    "reponse": "+4"
+  },
+  {
+    "question": "Vrai ou faux : Le produit de deux nombres négatifs est positif.",
+    "choix": ["Vrai", "Faux"],
+    "reponse": "Vrai"
+  },
+  {
+    "question": "Calcule : (+5) - (+8)",
+    "choix": ["+3", "-3", "-13"],
+    "reponse": "-3"
+  },
+  {
+    "question": "Complète : (-2) × (+6) = ...",
+    "choix": ["-12", "+12", "-4"],
+    "reponse": "-12"
+  }
+] 

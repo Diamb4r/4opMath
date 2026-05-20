@@ -1,0 +1,12 @@
+[
+  {
+    "titre": "Somme des angles",
+    "enonce": "Dans un triangle, deux angles mesurent 40° et 90°. Calcule le troisième angle.",
+    "solution": "180° - (40° + 90°) = 50°"
+  },
+  {
+    "titre": "Triangle isocèle",
+    "enonce": "Un triangle a deux angles de 70°. Calcule le troisième angle.",
+    "solution": "180° - (70° + 70°) = 40°"
+  }
+] 

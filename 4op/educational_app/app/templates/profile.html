@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Profil{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Profil</h1>
+    <div class="grid content-section">
+        <article class="card">
+            <h2>Identite</h2>
+            <p><strong>Identifiant :</strong> {{ current_user.username }}</p>
+            <p><strong>Email :</strong> {{ current_user.email }}</p>
+            <p><strong>Role :</strong> {{ current_user.role }}</p>
+        </article>
+        <article class="card">
+            <h2>Securite</h2>
+            <p>Change ton mot de passe apres une reinitialisation ou si tu utilises encore le mot de passe temporaire.</p>
+            <div class="button-row">
+                <a class="button" href="{{ url_for('auth.change_password') }}">Changer le mot de passe</a>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

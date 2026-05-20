@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Cours{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Cours</h1>
+    <p>Liste des cours disponibles dans la base de donnees.</p>
+    {% if current_user.is_teacher() or current_user.is_admin() %}
+        <div class="button-row">
+            <a class="button" href="{{ url_for('dashboard.create_course') }}">Creer un cours</a>
+        </div>
+    {% endif %}
+    <ul class="list">
+        {% for course in courses %}
+            <li><a href="{{ url_for('dashboard.course_detail', course_id=course.id) }}">{{ course.title }}</a></li>
+        {% else %}
+            <li class="card">Aucun cours cree pour le moment.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

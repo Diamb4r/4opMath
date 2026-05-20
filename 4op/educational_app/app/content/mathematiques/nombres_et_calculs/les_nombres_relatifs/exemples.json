@@ -1,0 +1,17 @@
+[
+  {
+    "titre": "Addition de relatifs (signes différents)",
+    "enonce": "Calcule : (-8) + (+5)",
+    "solution": "(-8) + (+5) = -3\nOn soustrait les valeurs absolues : 8 - 5 = 3, on garde le signe du plus grand (ici -8)."
+  },
+  {
+    "titre": "Produit de relatifs (même signe)",
+    "enonce": "Calcule : (-4) × (-6)",
+    "solution": "(-4) × (-6) = +24\nLe produit de deux négatifs est positif."
+  },
+  {
+    "titre": "Soustraction de relatifs",
+    "enonce": "Calcule : (+7) - (-2)",
+    "solution": "(+7) - (-2) = +7 + 2 = +9\nSoustraire un négatif revient à additionner."
+  }
+] 
